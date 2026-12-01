@@ -1,5 +1,6 @@
 import logo from './logo.svg';
 import './App.css';
+import "./Fin_Enclave/Services/API/APIInterceptor";
 
 function App() {
   return (
