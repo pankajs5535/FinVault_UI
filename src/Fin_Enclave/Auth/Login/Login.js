@@ -38,7 +38,11 @@ const Login = () => {
       const response = await AuthService.login(credentials);
 
       // Stores the authenticated user's information in AuthContext.
-      login(response.data);
+      // Extract authentication data from the backend response wrapper.
+      const authData = response.data.data;
+
+      // Store user information and access token in AuthContext.
+      login(authData);
 
       // Redirects the user to the dashboard after successful login.
       navigate("/dashboard");
