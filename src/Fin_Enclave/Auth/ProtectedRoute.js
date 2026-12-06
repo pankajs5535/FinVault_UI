@@ -1,17 +1,17 @@
 import { Navigate, Outlet } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
-// This component protects pages that require user authentication.
 const ProtectedRoute = () => {
-  // Gets the current authentication status from AuthContext.
-  const { isAuthenticated } = useAuth();
+  const { accessToken, isInitializing } = useAuth();
 
-  // If the user is not logged in, redirect them to the Login page.
-  if (!isAuthenticated) {
+  if (isInitializing) {
+    return <div>Loading...</div>;
+  }
+
+  if (!accessToken) {
     return <Navigate to="/login" replace />;
   }
 
-  // If the user is logged in, display the requested page.
   return <Outlet />;
 };
 

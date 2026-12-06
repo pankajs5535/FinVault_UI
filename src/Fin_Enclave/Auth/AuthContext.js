@@ -1,36 +1,64 @@
-import { createContext, useContext, useState } from "react";
+import React, {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
-// Creates a shared authentication context.
+import AuthService from "./AuthService";
+import { setAccessToken } from "../Services/API/APIInterceptor";
+
 const AuthContext = createContext(null);
 
-// Provides authentication information to child components.
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [accessToken, setAccessToken] = useState(null);
+  const [authData, setAuthData] = useState(null);
+  const [accessToken, setToken] = useState(null);
+  const [isInitializing, setIsInitializing] = useState(true);
 
-  // Stores user information and access token after login.
-  const login = (authData) => {
-    setUser({
-      userId: authData.userId,
-      username: authData.username,
-      role: authData.role,
-    });
-
-    setAccessToken(authData.accessToken);
+  const login = (data) => {
+    setAuthData(data);
+    setToken(data.accessToken);
+    setAccessToken(data.accessToken);
   };
 
-  // Clears authentication information during logout.
-  const logout = () => {
-    setUser(null);
-    setAccessToken(null);
+  const logout = async () => {
+    try {
+      await AuthService.logout();
+    } finally {
+      setAuthData(null);
+      setToken(null);
+      setAccessToken(null);
+    }
   };
+
+  useEffect(() => {
+    const restoreAuthentication = async () => {
+      try {
+        const response = await AuthService.refreshToken();
+        const data = response.data.data;
+
+        setAuthData(data);
+        setToken(data.accessToken);
+        setAccessToken(data.accessToken);
+      } catch (error) {
+        setAuthData(null);
+        setToken(null);
+        setAccessToken(null);
+      } finally {
+        setIsInitializing(false);
+      }
+    };
+
+    restoreAuthentication();
+  }, []);
 
   return (
     <AuthContext.Provider
       value={{
-        user,
+        authData,
+        user: authData?.user ?? authData,
         accessToken,
-        isAuthenticated: !!accessToken,
+        isInitializing,
         login,
         logout,
       }}
@@ -40,7 +68,12 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-// Custom hook for accessing authentication information.
 export const useAuth = () => {
-  return useContext(AuthContext);
+  const context = useContext(AuthContext);
+
+  if (!context) {
+    throw new Error("useAuth must be used within AuthProvider");
+  }
+
+  return context;
 };

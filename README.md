@@ -70,38 +70,3 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
 
 
-FinVault
-│
-├── FinVault.API
-│   ├── Controllers
-│   ├── Extensions
-│   ├── Filters
-│   ├── Middleware
-│   └── Program.cs
-│
-├── FinVault.Application
-│   ├── DTOs
-│   ├── Interfaces
-│   ├── Validators
-│   └── Services
-│
-├── FinVault.Domain
-│   ├── Entities
-│   └── Enums
-│
-├── FinVault.Infrastructure
-│   ├── Identity
-│   ├── Repositories
-│   ├── Services
-│   └── Extensions
-│
-├── FinVault.Persistence
-│   ├── Data
-│   ├── Configurations
-│   └── Repositories
-│
-├── FinVault.Shared
-│   ├── Responses
-│   └── Common
-│
-└── FinVault.UnitTests

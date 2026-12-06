@@ -1,1 +1,110 @@
 /* Country styles */
+.country-page {
+  width: 100%;
+  padding: 24px;
+  background-color: #f8f9fc;
+  min-height: 100%;
+}
+
+.country-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.country-page-header h2 {
+  margin: 0 0 6px;
+  color: #212529;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.country-page-header p {
+  margin: 0;
+  color: #6c757d;
+  font-size: 14px;
+}
+
+.country-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.country-toolbar input {
+  flex: 1;
+  max-width: 500px;
+}
+
+.country-toolbar select {
+  width: 180px;
+}
+
+.country-table-container {
+  width: 100%;
+  overflow-x: auto;
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+}
+
+.country-table-container .table {
+  margin-bottom: 0;
+  min-width: 900px;
+}
+
+.country-table-container thead th {
+  padding: 14px 16px;
+  background-color: #f1f3f5;
+  color: #495057;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.country-table-container tbody td {
+  padding: 13px 16px;
+  color: #343a40;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.country-table-container tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.country-table-container .badge {
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.country-page-footer {
+  margin-top: 14px;
+  color: #6c757d;
+  font-size: 13px;
+  text-align: right;
+}
+
+@media (max-width: 768px) {
+  .country-page {
+    padding: 16px;
+  }
+
+  .country-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .country-toolbar {
+    flex-direction: column;
+  }
+
+  .country-toolbar input,
+  .country-toolbar select {
+    width: 100%;
+    max-width: none;
+  }
+}
