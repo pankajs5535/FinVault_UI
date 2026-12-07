@@ -167,16 +167,18 @@ const CountryPage = () => {
     const search = searchTerm.toLowerCase();
 
     const matchesSearch =
-      country.name?.toLowerCase().includes(search) ||
-      country.isoAlpha2Code?.toLowerCase().includes(search) ||
-      country.isoAlpha3Code?.toLowerCase().includes(search) ||
-      country.numericCode?.toLowerCase().includes(search) ||
-      country.phoneCode?.toLowerCase().includes(search);
+    String(country.countryId).includes(search) ||
+    country.name?.toLowerCase().includes(search) ||
+    country.isoAlpha2Code?.toLowerCase().includes(search) ||
+    country.isoAlpha3Code?.toLowerCase().includes(search) ||
+    country.numericCode?.toLowerCase().includes(search) ||
+    country.phoneCode?.toLowerCase().includes(search);
 
-    const matchesStatus =
-      statusFilter === "all" ||
-      (statusFilter === "active" && country.isActive) ||
-      (statusFilter === "inactive" && !country.isActive);
+  const matchesStatus =
+    statusFilter === "all" ||
+    (statusFilter === "active" && country.isActive) ||
+    (statusFilter === "inactive" && !country.isActive);
+
 
     return matchesSearch && matchesStatus;
   });
@@ -343,7 +345,7 @@ const CountryPage = () => {
         <input
           type="text"
           className="form-control"
-          placeholder="Search by country, ISO code or phone code..."
+          placeholder="Search by Country ID, name, ISO code or phone code..."
           value={searchTerm}
           onChange={(event) => setSearchTerm(event.target.value)}
         />

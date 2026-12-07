@@ -8,10 +8,8 @@ const AppRoutes = () => {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Public Route */}
         <Route path="/login" element={<Login />} />
 
-        {/* Protected Routes */}
         <Route element={<ProtectedRoute />}>
           <Route
             path="/dashboard"
@@ -19,7 +17,7 @@ const AppRoutes = () => {
           />
 
           <Route
-            path="/countries"
+            path="/dashboard/countries"
             element={<CountryPage />}
           />
         </Route>
