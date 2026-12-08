@@ -1,11 +1,17 @@
-/* Country styles */
+
+/* Country Page */
 .country-page {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 24px;
+  box-sizing: border-box;
   background-color: #f8f9fc;
   min-height: 100%;
+  overflow: hidden;
 }
 
+/* Page Header */
 .country-page-header {
   display: flex;
   justify-content: space-between;
@@ -27,67 +33,157 @@
   font-size: 14px;
 }
 
+/* Search and Filters */
 .country-toolbar {
   display: flex;
+  align-items: center;
   gap: 12px;
   margin-bottom: 20px;
+  width: 100%;
 }
 
 .country-toolbar input {
   flex: 1;
+  min-width: 0;
   max-width: 500px;
 }
 
 .country-toolbar select {
   width: 180px;
+  flex-shrink: 0;
 }
 
+/* Table Container */
 .country-table-container {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
+  overflow-y: hidden;
   background-color: #ffffff;
   border: 1px solid #dee2e6;
   border-radius: 8px;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
 }
 
+/* Country Table */
 .country-table-container .table {
+  width: 100%;
+  min-width: 1150px;
   margin-bottom: 0;
-  min-width: 900px;
+  table-layout: auto;
+  border-collapse: separate;
+  border-spacing: 0;
 }
 
 .country-table-container thead th {
-  padding: 14px 16px;
+  padding: 14px 12px;
   background-color: #f1f3f5;
   color: #495057;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
+  vertical-align: middle;
+  border-bottom: 1px solid #dee2e6;
 }
 
 .country-table-container tbody td {
-  padding: 13px 16px;
+  padding: 12px;
   color: #343a40;
   font-size: 14px;
   white-space: nowrap;
+  vertical-align: middle;
+  border-bottom: 1px solid #dee2e6;
 }
 
 .country-table-container tbody tr:last-child td {
   border-bottom: none;
 }
 
+/* Inline Editing Row */
+.country-table-container tbody tr.country-editing-row {
+  background-color: #f0f7ff;
+}
+
+.country-table-container tbody tr.country-editing-row td {
+  padding: 10px 8px;
+  vertical-align: middle;
+}
+
+.country-table-container tbody tr.country-editing-row .form-control,
+.country-table-container tbody tr.country-editing-row .form-select {
+  min-width: 85px;
+  width: 100%;
+  min-height: 34px;
+  padding: 5px 7px;
+  font-size: 13px;
+  border-color: #86b7fe;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.country-table-container tbody tr.country-editing-row td:nth-child(2) {
+  min-width: 180px;
+}
+
+.country-table-container tbody tr.country-editing-row td:nth-child(3),
+.country-table-container tbody tr.country-editing-row td:nth-child(4),
+.country-table-container tbody tr.country-editing-row td:nth-child(5) {
+  min-width: 105px;
+}
+
+.country-table-container tbody tr.country-editing-row td:nth-child(6) {
+  min-width: 100px;
+}
+
+.country-table-container tbody tr.country-editing-row td:nth-child(7) {
+  min-width: 110px;
+}
+
+/* Inline Editing Actions */
+.country-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.country-row-actions .btn {
+  min-width: 58px;
+  white-space: nowrap;
+}
+
+/* Table Badges */
 .country-table-container .badge {
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 500;
 }
 
+/* Pagination Footer */
 .country-page-footer {
-  margin-top: 14px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px 0;
   color: #6c757d;
   font-size: 13px;
-  text-align: right;
 }
 
+.country-page-footer > div {
+  width: 100%;
+}
+
+.country-page-footer .form-select {
+  min-width: 75px;
+  font-size: 13px;
+}
+
+.country-page-footer button {
+  white-space: nowrap;
+}
+
+/* Responsive Layout */
 @media (max-width: 768px) {
   .country-page {
     padding: 16px;
@@ -100,11 +196,31 @@
 
   .country-toolbar {
     flex-direction: column;
+    align-items: stretch;
   }
 
   .country-toolbar input,
   .country-toolbar select {
     width: 100%;
     max-width: none;
+  }
+
+  .country-page-footer > div {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .country-page {
+    padding: 12px;
+  }
+
+  .country-page-header h2 {
+    font-size: 20px;
+  }
+
+  .country-page-footer {
+    font-size: 12px;
   }
 }

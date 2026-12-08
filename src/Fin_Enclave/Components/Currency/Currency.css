@@ -1,1 +1,101 @@
 /* Currency styles */
+
+.currency-page {
+  width: 100%;
+  padding: 20px;
+}
+
+.currency-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.currency-page-header h2 {
+  margin-bottom: 5px;
+}
+
+.currency-page-header p {
+  margin-bottom: 0;
+  color: #6c757d;
+}
+
+.currency-toolbar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.currency-table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+}
+
+.currency-table-container table {
+  min-width: 1250px;
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+.currency-table-container th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.currency-table-container td {
+  vertical-align: middle;
+}
+
+.currency-editing-row {
+  background-color: #fff8e1;
+}
+
+.currency-editing-row input,
+.currency-editing-row select {
+  min-width: 85px;
+}
+
+.currency-row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.currency-page-footer {
+  margin-top: 20px;
+  padding: 15px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+}
+
+.currency-page-footer button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+  .currency-page {
+    padding: 10px;
+  }
+
+  .currency-page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .currency-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .currency-page-footer > div {
+    align-items: flex-start !important;
+    flex-direction: column;
+  }
+}

@@ -3,6 +3,9 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Login from "../Auth/Login/Login";
 import ProtectedRoute from "../Auth/ProtectedRoute";
 import CountryPage from "../Components/Country/CountryPage";
+import CurrencyPage from "../Components/Currency/CurrencyPage";
+
+
 
 const AppRoutes = () => {
   return (
@@ -19,6 +22,11 @@ const AppRoutes = () => {
           <Route
             path="/dashboard/countries"
             element={<CountryPage />}
+          />
+
+          <Route
+            path="/dashboard/currencies"
+            element={<CurrencyPage />}
           />
         </Route>
 
