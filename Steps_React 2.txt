@@ -1,0 +1,62 @@
+# FinVault – Country React Pagination Progress
+
+## Current Position
+Backend Country pagination is completed and successfully tested through Swagger (HTTP 200).
+
+## React.js – Country Module Steps
+
+Step 1 — `APIConfig.js`  
+Path: `src/Fin_Enclave/Services/API/APIConfig.js`  
+Purpose: Centralized backend API URL configuration.
+
+Step 2 — `AxiosInstance.js`  
+Path: `src/Fin_Enclave/Services/API/AxiosInstance.js`  
+Purpose: Centralized Axios configuration.
+
+Step 3 — `CountryService.js`  
+Path: `src/Fin_Enclave/Services/Country/CountryService.js`  
+Purpose: Backend API methods, including pagination search.
+
+Step 4 — `CountryApi.js`  
+Path: `src/Fin_Enclave/Components/Country/CountryApi.js`  
+Purpose: API wrapper for Country components.
+
+Step 5 — `CountryPage.js`  
+Path: `src/Fin_Enclave/Components/Country/CountryPage.js`  
+Purpose: Implement server-side pagination using CountryApi.search() instead of loading all countries with getAll().
+
+Step 6 — `CountryPage.js`  
+Purpose: Implement backend search and Active/Inactive filtering.
+
+Step 7 — `CountryPage.js`  
+Purpose: Add page number and page size state.
+
+Step 8 — `CountryPage.js`  
+Purpose: Add Previous and Next navigation.
+
+Step 9 — `CountryPage.js`  
+Purpose: Display total records and total pages.
+
+Step 10 — `CountryPage.js`  
+Purpose: Refresh data after Create, Update and Delete.
+
+Step 11 — `Country.css`  
+Purpose: Style pagination controls and layout.
+
+Step 12 — Testing  
+Purpose: Verify CRUD, editable same-page form, search, filters, page navigation and page-size selection.
+
+## Existing Requirements
+- Edit must open the existing form on the same page.
+- All fields must remain editable.
+- Update must save the modified values.
+- Preserve existing CRUD functionality.
+- Use centralized Axios.
+- Work one file at a time.
+- Provide exact filename and path before every code block.
+- Do not move to Currency until Country is completely finished.
+
+## After Country
+Continue pagination module by module across FinVault repositories, services, interfaces, controllers and React pages. Apply pagination to collection/search endpoints where needed, not every method.
+
+**Next action: Continue Step 5 – update CountryPage.js with server-side pagination.**
