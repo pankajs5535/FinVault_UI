@@ -6,8 +6,7 @@ const CurrencyApi = {
   // CRUD and identification
   getAll: () => CurrencyService.getAll(),
   getById: (currencyId) => CurrencyService.getById(currencyId),
-  getByCurrencyCode: (currencyCode) =>
-    CurrencyService.getByCurrencyCode(currencyCode),
+  getByCurrencyCode: (currencyCode) =>CurrencyService.getByCurrencyCode(currencyCode),
   getByNumericCode: (numericCode) =>
     CurrencyService.getByNumericCode(numericCode),
   getByName: (name) => CurrencyService.getByName(name),
