@@ -1,1 +1,274 @@
-/* Branch styles */
+
+/* Branch Page */
+.branch-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background-color: #f8f9fc;
+    min-height: 100%;
+    overflow: hidden;
+}
+
+/* Page Header */
+.branch-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.branch-page-header h2 {
+    margin: 0 0 6px;
+    color: #212529;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.branch-page-header p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+/* Add Branch Form */
+.branch-page .card {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.branch-page .card-header {
+    padding: 14px 18px;
+    background-color: #f1f3f5;
+    font-weight: 600;
+}
+
+.branch-page .card-body {
+    padding: 20px;
+}
+
+.branch-page .form-label {
+    margin-bottom: 6px;
+    color: #495057;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.branch-page .form-control,
+.branch-page .form-select {
+    min-height: 38px;
+    font-size: 14px;
+    border-radius: 5px;
+}
+
+.branch-page .form-control:focus,
+.branch-page .form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+/* Search and Filters */
+.branch-toolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.branch-toolbar input,
+.branch-toolbar select {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Table Container */
+.branch-table-container {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Branch Table */
+.branch-table-container .table {
+    width: 100%;
+    min-width: 1450px;
+    margin-bottom: 0;
+    table-layout: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.branch-table-container thead th {
+    padding: 14px 12px;
+    background-color: #f1f3f5;
+    color: #495057;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.branch-table-container tbody td {
+    padding: 12px;
+    color: #343a40;
+    font-size: 14px;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.branch-table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Inline Editing Row */
+.branch-table-container tbody tr.branch-editing-row {
+    background-color: #f0f7ff;
+}
+
+.branch-table-container tbody tr.branch-editing-row td {
+    padding: 10px 8px;
+    vertical-align: middle;
+}
+
+.branch-table-container tbody tr.branch-editing-row .form-control,
+.branch-table-container tbody tr.branch-editing-row .form-select {
+    min-width: 85px;
+    width: 100%;
+    min-height: 34px;
+    padding: 5px 7px;
+    font-size: 13px;
+    border-color: #86b7fe;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* Table Badges */
+.branch-table-container .badge {
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Table Buttons */
+.branch-table-container .btn {
+    white-space: nowrap;
+}
+
+/* Pagination */
+.branch-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    background-color: #f8f9fa;
+}
+
+.branch-pagination-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    color: #6c757d;
+    font-size: 13px;
+}
+
+.branch-pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.branch-pagination-controls .form-select {
+    width: 75px;
+    min-width: 75px;
+    font-size: 13px;
+}
+
+.branch-pagination-controls button {
+    white-space: nowrap;
+}
+
+.branch-pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Alert Messages */
+.branch-page .alert {
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+/* Responsive Layout */
+@media (max-width: 992px) {
+    .branch-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .branch-page {
+        padding: 16px;
+    }
+
+    .branch-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .branch-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .branch-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .branch-pagination-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .branch-page {
+        padding: 12px;
+    }
+
+    .branch-page-header h2 {
+        font-size: 20px;
+    }
+
+    .branch-pagination {
+        padding: 12px;
+    }
+
+    .branch-pagination-controls {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+}

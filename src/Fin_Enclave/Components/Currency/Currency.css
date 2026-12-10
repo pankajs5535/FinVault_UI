@@ -1,101 +1,236 @@
-/* Currency styles */
 
+/* Currency Page */
 .currency-page {
-  width: 100%;
-  padding: 20px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 24px;
+    box-sizing: border-box;
+    background-color: #f8f9fc;
+    min-height: 100%;
+    overflow: hidden;
 }
 
+/* Page Header */
 .currency-page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-  margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
 }
 
 .currency-page-header h2 {
-  margin-bottom: 5px;
+    margin: 0 0 6px;
+    color: #212529;
+    font-size: 26px;
+    font-weight: 700;
 }
 
 .currency-page-header p {
-  margin-bottom: 0;
-  color: #6c757d;
+    margin: 0;
+    color: #6c757d;
+    font-size: 14px;
 }
 
+.currency-page-header button {
+    min-width: 105px;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+/* Add Currency Form */
+.currency-page .card {
+    margin-bottom: 24px;
+    border: 1px solid #e2e6ed;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+}
+
+.currency-page .card-header {
+    padding: 15px 20px;
+    background-color: #f1f4f9;
+    border-bottom: 1px solid #e2e6ed;
+    font-weight: 600;
+    color: #343a40;
+}
+
+.currency-page .card-body {
+    padding: 22px;
+}
+
+.currency-page .form-label {
+    margin-bottom: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #495057;
+}
+
+.currency-page .form-control,
+.currency-page .form-select {
+    min-height: 40px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.currency-page .form-control:focus,
+.currency-page .form-select:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.12);
+}
+
+/* Search and Filters */
 .currency-toolbar {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 15px;
-  margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 18px;
+    background-color: #ffffff;
+    border: 1px solid #e2e6ed;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.035);
 }
 
+/* Table Container */
 .currency-table-container {
-  width: 100%;
-  overflow-x: auto;
-  border: 1px solid #dee2e6;
-  border-radius: 6px;
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e6ed;
+    border-radius: 10px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.035);
 }
 
 .currency-table-container table {
-  min-width: 1250px;
-  margin-bottom: 0;
-  white-space: nowrap;
+    width: 100%;
+    min-width: 1250px;
+    margin-bottom: 0;
+    white-space: nowrap;
+    border-collapse: separate;
+    border-spacing: 0;
 }
 
-.currency-table-container th {
-  background-color: #f8f9fa;
-  font-weight: 600;
-  vertical-align: middle;
+/* Table Header */
+.currency-table-container thead th {
+    padding: 14px 12px;
+    background-color: #f1f4f9;
+    color: #495057;
+    font-size: 13px;
+    font-weight: 700;
+    vertical-align: middle;
+    border-bottom: 1px solid #dee2e6;
 }
 
-.currency-table-container td {
-  vertical-align: middle;
+/* Table Rows */
+.currency-table-container tbody td {
+    padding: 12px;
+    color: #495057;
+    font-size: 13px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf0f4;
 }
 
+.currency-table-container tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.currency-table-container tbody tr:hover {
+    background-color: #f8faff;
+}
+
+/* Inline Editing Row */
 .currency-editing-row {
-  background-color: #fff8e1;
+    background-color: #fff8e8 !important;
 }
 
 .currency-editing-row input,
 .currency-editing-row select {
-  min-width: 85px;
+    min-width: 85px;
+    font-size: 13px;
 }
 
+/* Row Actions */
 .currency-row-actions {
-  display: flex;
-  gap: 6px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
 }
 
+.currency-row-actions button,
+.currency-table-container td button {
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Pagination Footer */
 .currency-page-footer {
-  margin-top: 20px;
-  padding: 15px;
-  border: 1px solid #dee2e6;
-  border-radius: 6px;
-  background-color: #f8f9fa;
+    display: block;
+    margin-top: 20px;
+    padding: 16px 20px;
+    background-color: #ffffff;
+    border: 1px solid #e2e6ed;
+    border-radius: 10px;
+    color: #495057;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.035);
+}
+
+.currency-page-footer button {
+    min-width: 85px;
+    border-radius: 6px;
+}
+
+.currency-page-footer .form-select {
+    min-height: 36px;
+    border-radius: 6px;
 }
 
 .currency-page-footer button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Alerts */
+.currency-page .alert {
+    margin-bottom: 20px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+/* Responsive Layout */
+@media (max-width: 992px) {
+    .currency-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
 }
 
 @media (max-width: 768px) {
-  .currency-page {
-    padding: 10px;
-  }
+    .currency-page {
+        padding: 14px;
+    }
 
-  .currency-page-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+    .currency-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
 
-  .currency-toolbar {
-    grid-template-columns: 1fr;
-  }
+    .currency-toolbar {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
 
-  .currency-page-footer > div {
-    align-items: flex-start !important;
-    flex-direction: column;
-  }
+    .currency-page-footer > div {
+        align-items: flex-start !important;
+        flex-direction: column;
+    }
+
+    .currency-page .card-body {
+        padding: 15px;
+    }
 }
