@@ -1,21 +1,20 @@
-
-/* Country Page */
+/* Country Page - aligned with Branch page layout */
 .country-page {
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  min-height: 100%;
   padding: 24px;
   box-sizing: border-box;
   background-color: #f8f9fc;
-  min-height: 100%;
   overflow: hidden;
 }
 
-/* Page Header */
 .country-page-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 24px;
 }
@@ -33,27 +32,46 @@
   font-size: 14px;
 }
 
-/* Search and Filters */
+.country-page .card {
+  margin-bottom: 24px;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.country-page .card-header {
+  padding: 14px 18px;
+  background-color: #f8f9fa;
+  color: #343a40;
+  font-weight: 600;
+}
+
+.country-page .card-body {
+  padding: 20px;
+}
+
+.country-page .form-label {
+  margin-bottom: 6px;
+  color: #495057;
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .country-toolbar {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr);
   align-items: center;
   gap: 12px;
-  margin-bottom: 20px;
   width: 100%;
+  margin-bottom: 20px;
 }
 
-.country-toolbar input {
-  flex: 1;
+.country-toolbar .form-control,
+.country-toolbar .form-select {
   min-width: 0;
-  max-width: 500px;
+  min-height: 38px;
 }
 
-.country-toolbar select {
-  width: 180px;
-  flex-shrink: 0;
-}
-
-/* Table Container */
 .country-table-container {
   display: block;
   width: 100%;
@@ -61,17 +79,16 @@
   min-width: 0;
   overflow-x: auto;
   overflow-y: hidden;
-  background-color: #ffffff;
+  background-color: #fff;
   border: 1px solid #dee2e6;
   border-radius: 8px;
   box-sizing: border-box;
   -webkit-overflow-scrolling: touch;
 }
 
-/* Country Table */
 .country-table-container .table {
   width: 100%;
-  min-width: 1150px;
+  min-width: 1450px;
   margin-bottom: 0;
   table-layout: auto;
   border-collapse: separate;
@@ -114,14 +131,14 @@
 
 .country-table-container tbody tr.country-editing-row .form-control,
 .country-table-container tbody tr.country-editing-row .form-select {
-  min-width: 85px;
   width: 100%;
+  min-width: 85px;
   min-height: 34px;
   padding: 5px 7px;
-  font-size: 13px;
   border-color: #86b7fe;
   border-radius: 5px;
   box-sizing: border-box;
+  font-size: 13px;
 }
 
 .country-table-container tbody tr.country-editing-row td:nth-child(2) {
@@ -154,36 +171,55 @@
   white-space: nowrap;
 }
 
-/* Table Badges */
+/* Status Badges */
 .country-table-container .badge {
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 500;
 }
 
-/* Pagination Footer */
-.country-page-footer {
+/* Pagination */
+.country-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
   width: 100%;
-  margin-top: 16px;
-  padding: 12px 0;
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
   color: #6c757d;
   font-size: 13px;
 }
 
-.country-page-footer > div {
-  width: 100%;
+.country-pagination-info,
+.country-pagination-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.country-page-footer .form-select {
+.country-pagination-info .form-select {
+  width: auto;
   min-width: 75px;
   font-size: 13px;
 }
 
-.country-page-footer button {
+.country-pagination-controls .btn {
   white-space: nowrap;
 }
 
 /* Responsive Layout */
+@media (max-width: 992px) {
+  .country-pagination {
+    align-items: flex-start;
+  }
+}
+
 @media (max-width: 768px) {
   .country-page {
     padding: 16px;
@@ -195,19 +231,17 @@
   }
 
   .country-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .country-pagination {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .country-toolbar input,
-  .country-toolbar select {
-    width: 100%;
-    max-width: none;
-  }
-
-  .country-page-footer > div {
-    flex-direction: column;
-    align-items: flex-start !important;
+  .country-pagination-info,
+  .country-pagination-controls {
+    justify-content: space-between;
   }
 }
 
@@ -220,7 +254,12 @@
     font-size: 20px;
   }
 
-  .country-page-footer {
+  .country-pagination {
+    padding: 12px;
     font-size: 12px;
+  }
+
+  .country-pagination-controls .btn {
+    padding: 5px 9px;
   }
 }

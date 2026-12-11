@@ -833,65 +833,58 @@ const CurrencyPage = () => {
             </div>
 
             {/* Pagination Footer */}
-            <div className="currency-page-footer">
-                <div className="d-flex justify-content-between align-items-center flex-wrap gap-3">
 
-                    <div>
+            {/* Pagination */}
+            <div className="currency-pagination">
+
+                <div className="currency-pagination-info">
+                    <span>
+                        Page {pageNumber} of {totalPages === 0 ? 0 : totalPages}
+                    </span>
+
+                    <span>
                         Showing{" "}
-                        {totalCount === 0
-                            ? 0
-                            : (pageNumber - 1) * pageSize + 1}
+                        {totalCount === 0 ? 0 : (pageNumber - 1) * pageSize + 1}
                         {" "}to{" "}
                         {Math.min(pageNumber * pageSize, totalCount)}
                         {" "}of {totalCount} currencies
-                    </div>
-
-                    <div className="d-flex align-items-center gap-2">
-                        <label htmlFor="currencyPageSize" className="mb-0">
-                            Records per page:
-                        </label>
-
-                        <select
-                            id="currencyPageSize"
-                            className="form-select"
-                            style={{ width: "auto" }}
-                            value={pageSize}
-                            onChange={handlePageSizeChange}
-                        >
-                            <option value={5}>5</option>
-                            <option value={10}>10</option>
-                            <option value={20}>20</option>
-                            <option value={50}>50</option>
-                            <option value={100}>100</option>
-                        </select>
-                    </div>
-
-                    <div className="d-flex align-items-center gap-2">
-                        <button
-                            type="button"
-                            className="btn btn-outline-primary"
-                            onClick={handlePreviousPage}
-                            disabled={!hasPreviousPage || loading}
-                        >
-                            Previous
-                        </button>
-
-                        <span>
-                            Page {totalPages === 0 ? 0 : pageNumber} of {totalPages}
-                        </span>
-
-                        <button
-                            type="button"
-                            className="btn btn-outline-primary"
-                            onClick={handleNextPage}
-                            disabled={!hasNextPage || loading}
-                        >
-                            Next
-                        </button>
-                    </div>
-
+                    </span>
                 </div>
+
+                <div className="currency-pagination-controls">
+                    <select
+                        className="form-select form-select-sm"
+                        value={pageSize}
+                        onChange={handlePageSizeChange}
+                    >
+                        <option value={5}>5</option>
+                        <option value={10}>10</option>
+                        <option value={20}>20</option>
+                        <option value={50}>50</option>
+                        <option value={100}>100</option>
+                    </select>
+
+                    <button
+                        type="button"
+                        className="btn btn-outline-primary btn-sm"
+                        onClick={handlePreviousPage}
+                        disabled={!hasPreviousPage || loading}
+                    >
+                        Previous
+                    </button>
+
+                    <button
+                        type="button"
+                        className="btn btn-outline-primary btn-sm"
+                        onClick={handleNextPage}
+                        disabled={!hasNextPage || loading}
+                    >
+                        Next
+                    </button>
+                </div>
+
             </div>
+
 
         </div>
     );

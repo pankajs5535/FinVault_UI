@@ -1,5 +1,4 @@
-
-import React, { useCallback, useEffect, useState } from "react";
+ import React, { useCallback, useEffect, useState } from "react";
 import CountryApi from "./CountryApi";
 import "./Country.css";
 
@@ -655,7 +654,13 @@ const CountryPage = () => {
                           <option value="true">Active</option>
                           <option value="false">Inactive</option>
                         </select>
-                      ) : country.isActive ? "Active" : "Inactive"}
+                      ) : (
+                        <span
+                          className={`badge ${country.isActive ? "bg-success" : "bg-secondary"}`}
+                        >
+                          {country.isActive ? "Active" : "Inactive"}
+                        </span>
+                      )}
                     </td>
 
                     <td>
@@ -722,19 +727,13 @@ const CountryPage = () => {
         </table>
       </div>
 
-      {/* Pagination Footer */}
-      <div className="country-page-footer">
-        <div className="d-flex justify-content-between align-items-center flex-wrap gap-3">
-
-          <div>
-            Showing{" "}
-            {totalCount === 0
-              ? 0
-              : (pageNumber - 1) * pageSize + 1}
-            {" "}to{" "}
-            {Math.min(pageNumber * pageSize, totalCount)}
-            {" "}of {totalCount} countries
-          </div>
+      {/* Pagination */}
+      <div className="country-pagination">
+        <div className="country-pagination-info">
+          <span>
+            Showing {totalCount === 0 ? 0 : (pageNumber - 1) * pageSize + 1}
+            {" "}to {Math.min(pageNumber * pageSize, totalCount)} of {totalCount} countries
+          </span>
 
           <div className="d-flex align-items-center gap-2">
             <label htmlFor="pageSize" className="mb-0">
@@ -744,7 +743,6 @@ const CountryPage = () => {
             <select
               id="pageSize"
               className="form-select"
-              style={{ width: "auto" }}
               value={pageSize}
               onChange={handlePageSizeChange}
             >
@@ -755,31 +753,30 @@ const CountryPage = () => {
               <option value={100}>100</option>
             </select>
           </div>
+        </div>
 
-          <div className="d-flex align-items-center gap-2">
-            <button
-              type="button"
-              className="btn btn-outline-primary"
-              onClick={handlePreviousPage}
-              disabled={!hasPreviousPage || loading}
-            >
-              Previous
-            </button>
+        <div className="country-pagination-controls">
+          <button
+            type="button"
+            className="btn btn-outline-primary"
+            onClick={handlePreviousPage}
+            disabled={!hasPreviousPage || loading}
+          >
+            Previous
+          </button>
 
-            <span>
-              Page {totalPages === 0 ? 0 : pageNumber} of {totalPages}
-            </span>
+          <span>
+            Page {totalPages === 0 ? 0 : pageNumber} of {totalPages}
+          </span>
 
-            <button
-              type="button"
-              className="btn btn-outline-primary"
-              onClick={handleNextPage}
-              disabled={!hasNextPage || loading}
-            >
-              Next
-            </button>
-          </div>
-
+          <button
+            type="button"
+            className="btn btn-outline-primary"
+            onClick={handleNextPage}
+            disabled={!hasNextPage || loading}
+          >
+            Next
+          </button>
         </div>
       </div>
 
