@@ -7,30 +7,22 @@ const CustomerService = {
     // ==================== CUSTOMER CRUD AND IDENTIFICATION ====================
 
     // 1. Get all customers
-    getAll: () =>
-        AxiosInstance.get(BASE_URL),
+    getAll: () => AxiosInstance.get(BASE_URL),
 
     // 2. Get customer by ID
-    getById: (customerId) =>
-        AxiosInstance.get(`${BASE_URL}/${customerId}`),
+    getById: (customerId) =>AxiosInstance.get(`${BASE_URL}/${customerId}`),
 
     // 3. Get customer by customer number
-    getByCustomerNumber: (customerNumber) =>
-        AxiosInstance.get(`${BASE_URL}/number/${encodeURIComponent(customerNumber)}`),
+    getByCustomerNumber: (customerNumber) =>AxiosInstance.get(`${BASE_URL}/number/${encodeURIComponent(customerNumber)}`),
 
     // 4. Get customer by mobile number
-    getByMobileNumber: (mobileNumber) =>
-        AxiosInstance.get(`${BASE_URL}/mobile/${encodeURIComponent(mobileNumber)}`),
+    getByMobileNumber: (mobileNumber) =>AxiosInstance.get(`${BASE_URL}/mobile/${encodeURIComponent(mobileNumber)}`),
 
     // 5. Get customer by email
-    getByEmail: (email) =>
-        AxiosInstance.get(`${BASE_URL}/email`, {
-            params: { email },
-        }),
+    getByEmail: (email) =>AxiosInstance.get(`${BASE_URL}/email`, {params: { email },}),
 
     // 6. Get customer details
-    getDetails: (customerId) =>
-        AxiosInstance.get(`${BASE_URL}/${customerId}/details`),
+    getDetails: (customerId) =>AxiosInstance.get(`${BASE_URL}/${customerId}/details`),
 
     // 7. Create customer
     create: (customerData) =>
